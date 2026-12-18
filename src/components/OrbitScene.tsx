@@ -88,12 +88,12 @@ function Sky({ still }: { still: boolean }) {
         vec3 n = normalize(vPos);
         float drift = uTime * 0.08;
         float sky = smoothstep(-0.35, 0.9, n.y + sin(n.x * 2.0 + drift) * 0.12);
-        float warm = smoothstep(0.15, 1.0, sin(n.x * 1.3 - drift) * cos(n.z * 1.15));
-        vec3 deep = vec3(0.03, 0.07, 0.13);
-        vec3 blue = vec3(0.15, 0.40, 0.66);
-        vec3 peach = vec3(0.98, 0.58, 0.28);
-        vec3 col = mix(deep, blue, sky);
-        col = mix(col, peach, warm * 0.22);
+        float glow = smoothstep(0.15, 1.0, sin(n.x * 1.3 - drift) * cos(n.z * 1.15));
+        vec3 deep = vec3(0.03, 0.06, 0.14);
+        vec3 indigo = vec3(0.16, 0.18, 0.48);
+        vec3 teal = vec3(0.05, 0.42, 0.52);
+        vec3 col = mix(deep, indigo, sky);
+        col = mix(col, teal, glow * 0.28);
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -126,7 +126,7 @@ function Starfield() {
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
     <points geometry={geometry}>
-      <pointsMaterial color="#fffaf6" size={0.045} sizeAttenuation transparent opacity={0.8} depthWrite={false} />
+      <pointsMaterial color="#e0f2fe" size={0.045} sizeAttenuation transparent opacity={0.8} depthWrite={false} />
     </points>
   );
 }
@@ -248,7 +248,7 @@ function Planet({
       </mesh>
       <mesh rotation={[Math.PI / 2.2, 0, 0]}>
         <torusGeometry args={[body * 1.62, 0.012, 8, 40]} />
-        <meshBasicMaterial color="#fffaf6" transparent opacity={0.28} />
+        <meshBasicMaterial color="#dbeafe" transparent opacity={0.28} />
       </mesh>
       {mastery > 0 && (
         <mesh rotation={[Math.PI / 2.2, 0.6, 0]}>
@@ -263,7 +263,7 @@ function Planet({
           return (
             <mesh key={moon} position={[Math.cos(turn) * orbit, 0.05, Math.sin(turn) * orbit]}>
               <sphereGeometry args={[0.055, 12, 12]} />
-              <meshStandardMaterial color="#ffe7b8" emissive="#ffb15a" emissiveIntensity={1.1} roughness={0.35} />
+              <meshStandardMaterial color="#bae6fd" emissive="#38bdf8" emissiveIntensity={1.1} roughness={0.35} />
             </mesh>
           );
         })}
@@ -291,10 +291,10 @@ function System({ grades, selected, onPick, still }: Omit<Props, 'onReady'> & { 
     <>
       <Sky still={still} />
       <Starfield />
-      <hemisphereLight args={['#d5e8f8', '#e39455', 0.9]} />
-      <ambientLight intensity={0.35} color="#f4efe6" />
-      <pointLight position={[0, 0.2, 0]} intensity={28} distance={18} decay={2} color="#ffc56a" />
-      <directionalLight position={[4.5, 6, 3]} intensity={1.35} color="#fffaf6" />
+      <hemisphereLight args={['#dbeafe', '#0f766e', 0.9]} />
+      <ambientLight intensity={0.35} color="#e0f2fe" />
+      <pointLight position={[0, 0.2, 0]} intensity={28} distance={18} decay={2} color="#7dd3fc" />
+      <directionalLight position={[4.5, 6, 3]} intensity={1.35} color="#f0f9ff" />
       <Sunny still={still} />
       {grades.map((planet, index) => (
         <Planet

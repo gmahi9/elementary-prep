@@ -9,12 +9,12 @@ export interface PlanetStyle {
 }
 
 export const planetStyles: PlanetStyle[] = [
-  { id: 0, label: 'K', name: 'Sunbeam', color: '#ffc56a', emissive: '#ff9a3c' },
-  { id: 1, label: '1', name: 'Bluebird', color: '#8fd0f5', emissive: '#3d9adf' },
-  { id: 2, label: '2', name: 'Brook', color: '#7ed0c0', emissive: '#1f9d8a' },
-  { id: 3, label: '3', name: 'Marmalade', color: '#ffb15a', emissive: '#e38a45' },
-  { id: 4, label: '4', name: 'Ember', color: '#f3a06a', emissive: '#d4783a' },
-  { id: 5, label: '5', name: 'Comet', color: '#c9b7f2', emissive: '#8b78d8' },
+  { id: 0, label: 'K', name: 'Sunbeam', color: '#7dd3fc', emissive: '#0284c7' },
+  { id: 1, label: '1', name: 'Bluebird', color: '#93c5fd', emissive: '#2563eb' },
+  { id: 2, label: '2', name: 'Brook', color: '#5eead4', emissive: '#0f766e' },
+  { id: 3, label: '3', name: 'Marmalade', color: '#c4b5fd', emissive: '#6d28d9' },
+  { id: 4, label: '4', name: 'Ember', color: '#67e8f9', emissive: '#0891b2' },
+  { id: 5, label: '5', name: 'Comet', color: '#f0abfc', emissive: '#a21caf' },
 ];
 
 export interface OrbitGrade extends PlanetStyle {

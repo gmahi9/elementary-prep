@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { Mascot } from './Mascot';
 
-const colors = ['#ffc56a', '#ffb15a', '#7ec4ef', '#fffaf6', '#9fd4f5', '#f3a06a', '#c9b7f2', '#7ed0c0'];
+const colors = ['#7dd3fc', '#38bdf8', '#a78bfa', '#f8fbff', '#5eead4', '#93c5fd', '#e9d5ff', '#2dd4bf'];
 
 function star(context: CanvasRenderingContext2D, radius: number) {
   context.beginPath();
@@ -42,7 +42,7 @@ export default function Confetti({ burst, finale }: { burst: number; finale: boo
       h: 3 + Math.random() * 5,
       vx: -6 + Math.random() * 12,
       vy: -9 - Math.random() * 5,
-      color: colors[Math.floor(Math.random() * colors.length)] || '#ffb15a',
+      color: colors[Math.floor(Math.random() * colors.length)] || '#38bdf8',
       spin: Math.random() * 0.28,
       star: Math.random() > (finale ? 0.35 : 0.62),
     }));

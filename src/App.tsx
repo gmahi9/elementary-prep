@@ -347,7 +347,7 @@ export function App() {
                     key={item.id}
                     type="button"
                     className={grade === item.id ? 'grade on' : 'grade'}
-                    style={{ '--planet': planetStyles.find((planet) => planet.id === item.id)?.color || '#ffc56a' } as CSSProperties}
+                    style={{ '--planet': planetStyles.find((planet) => planet.id === item.id)?.color || '#7dd3fc' } as CSSProperties}
                     aria-pressed={grade === item.id}
                     onClick={() => chooseGrade(item.id)}
                   >
@@ -359,8 +359,8 @@ export function App() {
             <section className="scoreboard" aria-label="Scoreboard">
               <div className="stat"><span>Correct</span><strong><Counter value={session.correct} /></strong></div>
               <div className="stat"><span>Answered</span><strong><Counter value={session.answered} /></strong></div>
-              <div className="stat"><span>Streak</span><strong><Counter value={progress.streak} /><Flame active={progress.streak > 0} /></strong></div>
-              <div className="stat"><span>Score</span><strong><Counter value={score} />%</strong></div>
+              <div className="stat contrast"><span>Streak</span><strong><Counter value={progress.streak} /><Flame active={progress.streak > 0} /></strong></div>
+              <div className="stat accent"><span>Score</span><strong><Counter value={score} />%</strong></div>
               {renderSavePrompt()}
             </section>
             <button type="button" className="texty" onClick={resetSession}>Reset</button>
