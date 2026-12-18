@@ -39,15 +39,20 @@ export function buildOfflineHtml(list: Question[], gradeLabel = 'practice'): str
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunny Steps offline practice</title>
 <style>
-body{margin:0;font-family:"Outfit Variable","Outfit","Avenir Next","Segoe UI",sans-serif;background:radial-gradient(circle at 82% 0,rgba(74,163,224,.4),transparent 42%),radial-gradient(circle at 8% 100%,rgba(255,177,90,.28),transparent 40%),#071422;color:#f7f1e6}
+body{margin:0;font-family:"Outfit Variable","Outfit","Avenir Next","Segoe UI",sans-serif;background:radial-gradient(ellipse 48% 40% at 8% 0,rgba(125,211,252,.95),transparent 62%),radial-gradient(ellipse 42% 38% at 92% 8%,rgba(216,180,254,.85),transparent 64%),radial-gradient(ellipse 40% 36% at 10% 88%,rgba(244,194,244,.7),transparent 60%),linear-gradient(165deg,#f8fbff,#e7f2ff 46%,#f4eaff);color:#10243f}
 h1,h2{font-family:Syne,"Outfit Variable","Avenir Next",sans-serif;letter-spacing:-.045em}
 main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 button,select{font:inherit}
-button{min-height:52px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe0a8,#ff9a3c);color:#142033;padding:10px 16px;font-weight:700}
-.choice{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:8px 0;border-radius:18px;background:#fffaf6;color:#142033}
-.ok{background:#e5f4ea;border-color:#146c43}.no{background:#fff1e4;border-color:#9d341c}
-.card{background:#fffaf6;border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:16px;color:#142033;box-shadow:0 24px 50px rgba(0,0,0,.28)}
-select{background:#fffaf6;color:#142033;border-radius:12px;min-height:44px}
+button{min-height:52px;border:0;border-radius:999px;background:linear-gradient(180deg,#2563eb,#1e3a8a);color:#fff;padding:10px 16px;font-weight:700}
+.choice{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:8px 0;border-radius:18px;background:rgba(255,255,255,.72);color:#10243f;border:1px solid rgba(255,255,255,.2)}
+.ok{background:#e5f6ee;border-color:#146c43}.no{background:#fde8ec;border-color:#9f1239}
+.card{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:16px;color:#10243f;box-shadow:0 4px 30px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.2)}
+select{background:rgba(255,255,255,.4);color:#10243f;border:1px solid rgba(255,255,255,.2);border-radius:24px;min-height:44px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+@media (prefers-color-scheme:dark){
+body{background:radial-gradient(ellipse 46% 40% at 10% 0,rgba(49,46,129,.85),transparent 62%),radial-gradient(ellipse 42% 38% at 90% 12%,rgba(15,118,110,.55),transparent 64%),linear-gradient(165deg,#070f1e,#0c1730 50%,#10182e);color:#f4f8fc}
+.choice,.card,select{background:rgba(0,0,0,.4);color:#f4f8fc}
+.ok{background:rgba(16,120,78,.45);border-color:#6ee7b7}.no{background:rgba(136,19,55,.48);border-color:#fda4af}
+}
 .figure svg,.choice svg{max-width:100%;height:auto}
 </style>
 </head>

@@ -385,6 +385,15 @@ export function BadgeView({ progress, catalog }: { progress: Progress; catalog: 
   );
 }
 
+function sparkMarks(runs: { correct: number; total: number }[]) {
+  const ordered = [...runs].reverse();
+  return ordered.map((run, index) => {
+    const x = ordered.length === 1 ? 80 : (index / (ordered.length - 1)) * 152 + 4;
+    const ratio = run.total > 0 ? run.correct / run.total : 0;
+    return { x, y: 30 - ratio * 24 };
+  });
+}
+
 export function GrownupView({
   progress,
   signedIn,
@@ -403,6 +412,7 @@ export function GrownupView({
   const rows = Object.entries(progress.skills).sort((a, b) => a[1].label.localeCompare(b[1].label));
   const weak = [...rows].filter(([, skill]) => skill.attempts >= 3).sort((a, b) => a[1].correct / a[1].attempts - b[1].correct / b[1].attempts).slice(0, 3);
   const history = [...(progress.mockHistory || [])].reverse().slice(0, 8);
+  const marks = sparkMarks(history);
 
   const exportProgress = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -447,6 +457,7 @@ export function GrownupView({
                 <div>
                   <strong>{stat.label}</strong>
                   <div className="skill-code">{skill}</div>
+                  <div className="skill-meter" aria-hidden="true"><span style={{ width: `${value}%` }} /></div>
                   <div>{stat.correct} of {stat.attempts} · {value}%</div>
                 </div>
               </TiltCard>
@@ -457,6 +468,12 @@ export function GrownupView({
       {history.length > 0 && (
         <>
           <h3>Mock tests</h3>
+          <svg className="spark" viewBox="0 0 160 36" role="img" aria-label="Recent mock test scores">
+            <polyline points={marks.map((mark) => `${mark.x.toFixed(1)},${mark.y.toFixed(1)}`).join(' ')} />
+            {marks.map((mark, index) => (
+              <circle key={index} cx={mark.x} cy={mark.y} r="3.2" />
+            ))}
+          </svg>
           <ul className="mock-list">
             {history.map((run) => (
               <li key={run.id}>{run.correct} of {run.total} · {run.section} · {new Date(run.at).toLocaleDateString()}</li>
